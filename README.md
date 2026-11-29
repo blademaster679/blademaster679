@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"High thoughts must have high language." - Aristophanes</span>
+  <span style="font-size: 16px;">"My definition of success is control." - Kenneth Branagh</span>
 </div>
 <!-- DAILY_QUOTE_END -->
