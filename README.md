@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"My definition of success is control." - Kenneth Branagh</span>
+  <span style="font-size: 16px;">"One never does wrong by doing right." - Norman Vincent Peale</span>
 </div>
 <!-- DAILY_QUOTE_END -->
