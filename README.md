@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"One never does wrong by doing right." - Norman Vincent Peale</span>
+  <span style="font-size: 16px;">"He who knows how to wait need make no concessions." - Sigmund Freud</span>
 </div>
 <!-- DAILY_QUOTE_END -->
