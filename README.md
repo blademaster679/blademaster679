@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"He who knows how to wait need make no concessions." - Sigmund Freud</span>
+  <span style="font-size: 16px;">"Absurdity is the ecstasy of intellectualism." - Criss Jami</span>
 </div>
 <!-- DAILY_QUOTE_END -->
