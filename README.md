@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"Absurdity is the ecstasy of intellectualism." - Criss Jami</span>
+  <span style="font-size: 16px;">"He who loses wealth loses much; he who loses a friend loses more; but he that loses his courage loses all." - Miguel de Cervantes</span>
 </div>
 <!-- DAILY_QUOTE_END -->
