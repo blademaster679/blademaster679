@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"From morning till night, we should never rely on a single thing." - Huang Po</span>
+  <span style="font-size: 16px;">"A leader leads by example, not by force." - Sun Tzu</span>
 </div>
 <!-- DAILY_QUOTE_END -->
