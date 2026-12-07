@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"A leader leads by example, not by force." - Sun Tzu</span>
+  <span style="font-size: 16px;">"The salvation of the world lies in the human heart." - Vaclav Havel</span>
 </div>
 <!-- DAILY_QUOTE_END -->
