@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"Success is not the result of making money; making money is the result of success - and success is in direct proportion to our service." - Earl Nightingale</span>
+  <span style="font-size: 16px;">"Stop wasting time defending your problems and work on addressing them instead." - Celestine Chua</span>
 </div>
 <!-- DAILY_QUOTE_END -->
