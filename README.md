@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"Stop wasting time defending your problems and work on addressing them instead." - Celestine Chua</span>
+  <span style="font-size: 16px;">"It's much better to do good in a way that no one knows anything about it." - Leo Tolstoy</span>
 </div>
 <!-- DAILY_QUOTE_END -->
