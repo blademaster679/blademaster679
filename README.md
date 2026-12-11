@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"It's much better to do good in a way that no one knows anything about it." - Leo Tolstoy</span>
+  <span style="font-size: 16px;">"Nothing is really work unless you would rather be doing something else." - James Matthew Barrie</span>
 </div>
 <!-- DAILY_QUOTE_END -->
