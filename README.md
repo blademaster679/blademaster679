@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"To become what you are not, behave as you do not." - T.S. Eliot</span>
+  <span style="font-size: 16px;">"A goal is a dream with a deadline." - Napoleon Hill</span>
 </div>
 <!-- DAILY_QUOTE_END -->
