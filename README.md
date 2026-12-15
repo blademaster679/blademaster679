@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"A goal is a dream with a deadline." - Napoleon Hill</span>
+  <span style="font-size: 16px;">"You are not only responsible for what you say, but also for what you do not say." - Martin Luther</span>
 </div>
 <!-- DAILY_QUOTE_END -->
