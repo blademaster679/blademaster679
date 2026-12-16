@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"You are not only responsible for what you say, but also for what you do not say." - Martin Luther</span>
+  <span style="font-size: 16px;">"A dream you dream alone is only a dream. A dream you dream together is reality." - Yoko Ono</span>
 </div>
 <!-- DAILY_QUOTE_END -->
