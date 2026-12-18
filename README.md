@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"Life is much like going to the gym. The most painful part is deciding to go. Once you get past that, it's easy." - Robert Kiyosaki</span>
+  <span style="font-size: 16px;">"Start the day with love, spend the day with love, fill the day with love and end the day with love." - Sathya Sai Baba</span>
 </div>
 <!-- DAILY_QUOTE_END -->
