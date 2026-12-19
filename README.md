@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"Start the day with love, spend the day with love, fill the day with love and end the day with love." - Sathya Sai Baba</span>
+  <span style="font-size: 16px;">"Others have seen what is and asked why. I have seen what could be and asked why not" - Pablo Picasso</span>
 </div>
 <!-- DAILY_QUOTE_END -->
