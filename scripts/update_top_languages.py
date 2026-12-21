@@ -84,6 +84,8 @@ def fetch_language_totals(username: str, token: str | None, include_forks: bool)
             continue
 
         for language, byte_count in payload.items():
+            if language == "Makefile":
+                continue
             if isinstance(language, str) and isinstance(byte_count, int) and byte_count > 0:
                 totals[language] = totals.get(language, 0) + byte_count
 
