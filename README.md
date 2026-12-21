@@ -49,6 +49,6 @@ Here are some ideas to get you started:
 
 <!-- DAILY_QUOTE_START -->
 <div align="center">
-  <span style="font-size: 16px;">"Health is the greatest of all possessions." - Jonathan Swift</span>
+  <span style="font-size: 16px;">"We ourselves feel that what we are doing is just a drop in the ocean. But the ocean would be less because of that missing drop." - Mother Teresa</span>
 </div>
 <!-- DAILY_QUOTE_END -->
