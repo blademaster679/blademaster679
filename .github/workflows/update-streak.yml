@@ -39,7 +39,7 @@ jobs:
       - name: Generate streak card
         uses: DenverCoder1/github-readme-streak-stats@v1
         with:
-          options: user=${{ github.repository_owner }}&hide_border=true&timezone=Asia/Shanghai&disable_animations=true
+          options: user=${{ github.repository_owner }}&hide_border=true&timezone=Asia/Shanghai&disable_animations=true&card_width=720&border_radius=5&background=122342&stroke=395174&ring=7CEAD6&fire=FFCE9E&currStreakNum=EFF6FF&currStreakLabel=7CEAD6&sideNums=EFF6FF&sideLabels=EFF6FF&dates=BBCEE5
           path: images/streak.svg
 
       - name: Commit changes

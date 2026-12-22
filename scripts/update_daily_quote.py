@@ -40,18 +40,18 @@ def fetch_quote() -> tuple[str, str]:
 def render_quote_block(quote: str, author: str) -> str:
     quote_text = html.escape(quote, quote=False)
     author_text = html.escape(author, quote=False)
-    text = f'"{quote_text}"'
+    text = f"<em>“{quote_text}”</em>"
     if author_text:
-        text = f"{text} - {author_text}"
+        text += f"<br />\n  — {author_text}"
 
-    return f'{START}\n<div align="center">\n  <span style="font-size: 16px;">{text}</span>\n</div>\n{END}'
+    return f'{START}\n<p align="center">\n  {text}\n</p>\n{END}'
 
 
 def update_readme(path: Path, quote: str, author: str) -> None:
     content = path.read_text(encoding="utf-8")
     pattern = re.compile(f"{re.escape(START)}.*?{re.escape(END)}", re.DOTALL)
     replacement = render_quote_block(quote, author)
-    updated, count = pattern.subn(replacement, content, count=1)
+    updated, count = pattern.subn(lambda _: replacement, content, count=1)
 
     if count != 1:
         raise ValueError(f"Could not find quote markers in {path}.")

@@ -20,7 +20,7 @@ LEVELS = {
     "THIRD_QUARTILE": 3,
     "FOURTH_QUARTILE": 4,
 }
-COLORS = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+COLORS = ["#243959", "#2e6477", "#339895", "#69d5bd", "#ceffe0"]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 
 
@@ -145,11 +145,11 @@ def normalize_days(raw_days: list[dict[str, object]]) -> tuple[list[list[dict[st
 def render_svg(username: str, raw_days: list[dict[str, object]]) -> str:
     weeks, total = normalize_days(raw_days)
     width = 900
-    height = 184
+    height = 232
     cell = 11
     gap = 4
-    grid_x = 55
-    grid_y = 57
+    grid_x = 73
+    grid_y = 82
     safe_username = html.escape(username)
     cells: list[str] = []
 
@@ -177,35 +177,41 @@ def render_svg(username: str, raw_days: list[dict[str, object]]) -> str:
             if date.day <= 7 and key not in seen_months:
                 x = grid_x + week_index * (cell + gap)
                 month_labels.append(
-                    f'  <text x="{x}" y="48" class="muted" font-size="12">{MONTHS[date.month - 1]}</text>'
+                    f'  <text x="{x}" y="72" class="muted" font-size="14">{MONTHS[date.month - 1]}</text>'
                 )
                 seen_months.add(key)
                 break
 
     legend = []
-    legend_x = width - 151
+    legend_x = width - 157
     for level, color in enumerate(COLORS):
         x = legend_x + level * (cell + gap)
-        legend.append(f'  <rect x="{x}" y="161" width="{cell}" height="{cell}" rx="2" fill="{color}"/>')
+        legend.append(f'  <rect x="{x}" y="200" width="{cell}" height="{cell}" rx="2" fill="{color}"/>')
 
     return f"""<svg width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">{safe_username}'s contribution graph</title>
   <desc id="desc">{total} contributions in the last year.</desc>
   <style>
-    .text {{ fill: #f0f6fc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
-    .muted {{ fill: #8b949e; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
+    text {{ font-family: "Segoe UI", Arial, sans-serif; }}
+    .muted {{ fill: #bbcee5; }}
   </style>
-  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="8" fill="#0d1117" stroke="#30363d"/>
-  <text x="22" y="29" class="text" font-size="16" font-weight="600">{safe_username}'s Contribution Graph</text>
+  <defs>
+    <radialGradient id="twilight" cx=".08" cy="0" r=".7">
+      <stop stop-color="#274572"/><stop offset="1" stop-color="#122342"/>
+    </radialGradient>
+  </defs>
+  <rect width="{width}" height="{height}" rx="6" fill="url(#twilight)"/>
+  <path d="M48 17Q50 33 61 35Q50 36 48 53Q46 36 35 35Q46 33 48 17M62 16L64 22 69 24 64 25 62 31 60 25 55 24 60 22Z" fill="#93efdf"/>
+  <text x="80" y="44" fill="#eff6ff" font-size="25" font-weight="600">Contributions</text>
+  <text x="864" y="42" class="muted" font-size="20" text-anchor="end">{total:,} in the past year</text>
 {chr(10).join(month_labels)}
-  <text x="22" y="80" class="muted" font-size="11">Mon</text>
-  <text x="22" y="110" class="muted" font-size="11">Wed</text>
-  <text x="22" y="140" class="muted" font-size="11">Fri</text>
+  <text x="35" y="107" class="muted" font-size="13">Mon</text>
+  <text x="35" y="137" class="muted" font-size="13">Wed</text>
+  <text x="35" y="167" class="muted" font-size="13">Fri</text>
 {chr(10).join(cells)}
-  <text x="22" y="171" class="muted" font-size="12">{total} contributions in the last year</text>
-  <text x="{legend_x - 32}" y="171" class="muted" font-size="11">Less</text>
+  <text x="{legend_x - 41}" y="210" class="muted" font-size="14">Less</text>
 {chr(10).join(legend)}
-  <text x="{legend_x + 82}" y="171" class="muted" font-size="11">More</text>
+  <text x="{legend_x + 85}" y="210" class="muted" font-size="14">More</text>
 </svg>
 """
 
