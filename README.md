@@ -45,7 +45,7 @@
 
 <!-- DAILY_QUOTE_START -->
 <p align="center">
-  <em>“Facts are the enemy of truth.”</em><br />
-  — Miguel de Cervantes
+  <em>“You are not only responsible for what you say, but also for what you do not say.”</em><br />
+  — Martin Luther
 </p>
 <!-- DAILY_QUOTE_END -->
