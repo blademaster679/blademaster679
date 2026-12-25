@@ -45,7 +45,7 @@
 
 <!-- DAILY_QUOTE_START -->
 <p align="center">
-  <em>“In a world of change, the learners shall inherit the earth, while the learned shall find themselves perfectly suited for a world that no longer exists.”</em><br />
-  — Eric Hoffer
+  <em>“Change is hardest at the beginning, messiest in the middle and best at the end.”</em><br />
+  — Robin Sharma
 </p>
 <!-- DAILY_QUOTE_END -->
