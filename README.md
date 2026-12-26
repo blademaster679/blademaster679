@@ -45,7 +45,7 @@
 
 <!-- DAILY_QUOTE_START -->
 <p align="center">
-  <em>“Change is hardest at the beginning, messiest in the middle and best at the end.”</em><br />
-  — Robin Sharma
+  <em>“Preoccupied with a single leaf you won't see the tree.”</em><br />
+  — Unknown
 </p>
 <!-- DAILY_QUOTE_END -->
