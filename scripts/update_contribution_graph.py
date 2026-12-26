@@ -9,6 +9,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from typing import Iterator, TypedDict
 
 
 GRAPHQL_URL = "https://api.github.com/graphql"
@@ -22,6 +23,17 @@ LEVELS = {
 }
 COLORS = ["#243959", "#2e6477", "#339895", "#69d5bd", "#ceffe0"]
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+SKY_START = "<!-- CALENDAR_START -->"
+SKY_END = "<!-- CALENDAR_END -->"
+
+
+class Day(TypedDict):
+    date: dt.date
+    count: int
+    level: int
+
+
+Weeks = list[list[Day | None]]
 
 
 def fetch_json(request: urllib.request.Request) -> object:
@@ -108,8 +120,8 @@ def fetch_contributions(username: str, token: str | None) -> list[dict[str, obje
     return fetch_from_public_api(username)
 
 
-def normalize_days(raw_days: list[dict[str, object]]) -> tuple[list[list[dict[str, object] | None]], int]:
-    parsed: dict[dt.date, dict[str, object]] = {}
+def normalize_days(raw_days: list[dict[str, object]]) -> tuple[Weeks, int]:
+    parsed: dict[dt.date, Day] = {}
     for raw_day in raw_days:
         try:
             date = dt.date.fromisoformat(str(raw_day["date"]))
@@ -125,11 +137,11 @@ def normalize_days(raw_days: list[dict[str, object]]) -> tuple[list[list[dict[st
     latest = max(parsed)
     end = latest + dt.timedelta(days=(5 - latest.weekday()) % 7)
     start = end - dt.timedelta(weeks=53) + dt.timedelta(days=1)
-    weeks: list[list[dict[str, object] | None]] = []
+    weeks: Weeks = []
     total = 0
 
     for week_index in range(53):
-        week: list[dict[str, object] | None] = []
+        week: list[Day | None] = []
         sunday = start + dt.timedelta(weeks=week_index)
         for weekday in range(7):
             date = sunday + dt.timedelta(days=weekday)
@@ -142,8 +154,22 @@ def normalize_days(raw_days: list[dict[str, object]]) -> tuple[list[list[dict[st
     return weeks, total
 
 
-def render_svg(username: str, raw_days: list[dict[str, object]]) -> str:
-    weeks, total = normalize_days(raw_days)
+def month_columns(weeks: Weeks) -> Iterator[tuple[int, int]]:
+    """Place each month in the first visible week that contains its first seven days."""
+    seen = set()
+    for column, week in enumerate(weeks):
+        for day in week:
+            if day is None:
+                continue
+            date = day["date"]
+            key = (date.year, date.month)
+            if date.day <= 7 and key not in seen:
+                seen.add(key)
+                yield column, date.month
+                break
+
+
+def render_grid(username: str, weeks: Weeks, total: int) -> str:
     width = 900
     height = 232
     cell = 11
@@ -168,19 +194,10 @@ def render_svg(username: str, raw_days: list[dict[str, object]]) -> str:
                 f"<title>{html.escape(label)}</title></rect>"
             )
 
-    month_labels: list[str] = []
-    seen_months: set[tuple[int, int]] = set()
-    for week_index, week in enumerate(weeks):
-        dates = [day["date"] for day in week if day is not None]
-        for date in dates:
-            key = (date.year, date.month)
-            if date.day <= 7 and key not in seen_months:
-                x = grid_x + week_index * (cell + gap)
-                month_labels.append(
-                    f'  <text x="{x}" y="72" class="muted" font-size="14">{MONTHS[date.month - 1]}</text>'
-                )
-                seen_months.add(key)
-                break
+    month_labels = [
+        f'  <text x="{grid_x + col * (cell + gap)}" y="72" class="muted" font-size="14">{MONTHS[month - 1]}</text>'
+        for col, month in month_columns(weeks)
+    ]
 
     legend = []
     legend_x = width - 157
@@ -216,10 +233,73 @@ def render_svg(username: str, raw_days: list[dict[str, object]]) -> str:
 """
 
 
+def render_svg(username: str, raw_days: list[dict[str, object]]) -> str:
+    return render_grid(username, *normalize_days(raw_days))
+
+
+def render_sky(template: str, weeks: Weeks, total: int) -> str:
+    """Replace only the stars and labels, keeping the hand-drawn skyline intact."""
+    if template.count(SKY_START) != 1 or template.count(SKY_END) != 1:
+        raise ValueError("Missing or duplicate calendar markers in the skyline SVG.")
+    header, _, rest = template.partition(SKY_START)
+    _, end, footer = rest.partition(SKY_END)
+    if not end:
+        raise ValueError("Calendar markers are out of order in the skyline SVG.")
+
+    latest = max(day["date"] for week in weeks for day in week if day)
+    noun = "contribution" if total == 1 else "contributions"
+    labels = [
+        '<g fill="#eff6ff">',
+        f'  <text class="total" x="54" y="43" font-size="29" font-weight="600">{total:,} {noun}'
+        '<tspan class="wide"> this past year</tspan></text>',
+        '  <text class="city" x="930" y="42" text-anchor="end" font-size="21" fill="#ccdaf6">'
+        f'Guangzhou<tspan class="wide"> · {latest:%Y.%m.%d}</tspan></text>',
+        '</g>',
+        '<g class="months" fill="#c8d8ef" font-size="17" text-anchor="middle">',
+    ]
+    for col, month in month_columns(weeks):
+        # On narrow screens only the quarter labels fit above the stars.
+        visibility = '' if month in (1, 4, 7, 10) else ' class="wide"'
+        labels.append(f'  <text x="{58 + col * 16.7:g}" y="76"{visibility}>{MONTHS[month - 1]}</text>')
+    labels.append('</g>')
+
+    colors = ("#a7c4e4", "#62c7cf", "#9ef5da", "#efffcd", "#fff5d3")
+    halos, stars, glints = [], [], []
+    for col, week in enumerate(weeks):
+        for row, day in enumerate(week):
+            if day is None:
+                continue
+            x, y = 58 + col * 16.7, 98 + row * 18
+            count, date = day["count"], day["date"]
+            level = sum(count >= threshold for threshold in (1, 2, 4, 8))
+            radius = min(5.3, 1.42 + count ** 0.5 * 1.08) if count else 1.25
+            opacity = '' if count else ' opacity=".37"'
+            stars.append(
+                f'  <circle cx="{x:g}" cy="{y}" r="{radius:.2f}" fill="{colors[level]}"{opacity}>'
+                f'<title>{date} · {count} 次贡献</title></circle>'
+            )
+            if count >= 2:
+                halos.append(
+                    f'  <circle cx="{x:g}" cy="{y}" r="{5 + radius * 1.85:.1f}" '
+                    f'fill="url(#aura)" opacity="{.19 + .14 * level:.2f}"/>'
+                )
+            if count >= 5:
+                # Keep the phase stable when the calendar rolls over to a new week.
+                delay = date.toordinal() % 56 / 10
+                scale = min(1.18, .36 + .055 * count)
+                glints.append(
+                    f'  <g transform="translate({x:g} {y}) scale({scale:.2f})">'
+                    f'<use xlink:href="#wish" class="breath" style="animation-delay:-{delay:.1f}s"/></g>'
+                )
+    data = "\n".join([*labels, *halos, '<g id="days">', *stars, '</g>', *glints])
+    return f"{header}{SKY_START}\n{data}\n{SKY_END}{footer}"
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--username", default=os.environ.get("GITHUB_USERNAME", "blademaster679"))
     parser.add_argument("--output", default="images/contribution-graph.svg")
+    parser.add_argument("--sky", type=Path, help="Update the calendar layer of this existing skyline SVG.")
     parser.add_argument("--input", help="Read contribution JSON from a file instead of the network.")
     args = parser.parse_args()
 
@@ -231,9 +311,13 @@ def main() -> None:
     else:
         raw_days = fetch_contributions(args.username, os.environ.get("GITHUB_TOKEN"))
 
-    output = Path(args.output)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(render_svg(args.username, raw_days), encoding="utf-8")
+    weeks, total = normalize_days(raw_days)
+    outputs = {Path(args.output): render_grid(args.username, weeks, total)}
+    if args.sky:
+        outputs[args.sky] = render_sky(args.sky.read_text(encoding="utf-8"), weeks, total)
+    for output, content in outputs.items():
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(content, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

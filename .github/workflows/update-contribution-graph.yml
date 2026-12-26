@@ -21,20 +21,21 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Update contribution graph
+      - name: Render the contribution graph and Guangzhou skyline
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python scripts/update_contribution_graph.py
+        run: python scripts/update_contribution_graph.py --sky images/guangzhou.svg
 
       - name: Commit changes
         run: |
-          if git diff --quiet images/contribution-graph.svg; then
+          git add images/contribution-graph.svg images/guangzhou.svg
+          if git diff --cached --quiet; then
             echo "No contribution changes to commit."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add images/contribution-graph.svg
-          git commit -m "Update contribution graph"
+          git commit -m "Update contribution graph and Guangzhou skyline"
+          git pull --rebase
           git push

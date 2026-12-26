@@ -9,13 +9,6 @@ on:
     paths:
       - ".github/workflows/update-streak.yml"
       - "README.md"
-  workflow_run:
-    workflows:
-      - Update daily quote
-    types:
-      - completed
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
