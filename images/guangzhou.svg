@@ -954,8 +954,8 @@
 </g>
 <!-- CALENDAR_START -->
 <g fill="#eff6ff">
-  <text class="total" x="54" y="43" font-size="29" font-weight="600">365 contributions<tspan class="wide"> this past year</tspan></text>
-  <text class="city" x="930" y="42" text-anchor="end" font-size="21" fill="#ccdaf6">Guangzhou<tspan class="wide"> · 2026.12.28</tspan></text>
+  <text class="total" x="54" y="43" font-size="29" font-weight="600">391 contributions<tspan class="wide"> this past year</tspan></text>
+  <text class="city" x="930" y="42" text-anchor="end" font-size="21" fill="#ccdaf6">Guangzhou<tspan class="wide"> · 2026.12.29</tspan></text>
 </g>
 <g class="months" fill="#c8d8ef" font-size="17" text-anchor="middle">
   <text x="58" y="76">Jan</text>
@@ -1038,7 +1038,8 @@
   <circle cx="909.7" cy="134" r="10.5" fill="url(#aura)" opacity="0.47"/>
   <circle cx="909.7" cy="206" r="14.8" fill="url(#aura)" opacity="0.75"/>
   <circle cx="926.4" cy="98" r="14.5" fill="url(#aura)" opacity="0.75"/>
-  <circle cx="926.4" cy="116" r="14.3" fill="url(#aura)" opacity="0.75"/>
+  <circle cx="926.4" cy="116" r="14.8" fill="url(#aura)" opacity="0.75"/>
+  <circle cx="926.4" cy="134" r="14.8" fill="url(#aura)" opacity="0.75"/>
 <g id="days">
   <circle cx="58" cy="98" r="3.29" fill="#9ef5da"><title>2025-12-28 · 3 次贡献</title></circle>
   <circle cx="58" cy="116" r="2.50" fill="#62c7cf"><title>2025-12-29 · 1 次贡献</title></circle>
@@ -1405,7 +1406,8 @@
   <circle cx="909.7" cy="188" r="2.50" fill="#62c7cf"><title>2026-12-25 · 1 次贡献</title></circle>
   <circle cx="909.7" cy="206" r="5.30" fill="#fff5d3"><title>2026-12-26 · 27 次贡献</title></circle>
   <circle cx="926.4" cy="98" r="5.16" fill="#fff5d3"><title>2026-12-27 · 12 次贡献</title></circle>
-  <circle cx="926.4" cy="116" r="5.00" fill="#fff5d3"><title>2026-12-28 · 11 次贡献</title></circle>
+  <circle cx="926.4" cy="116" r="5.30" fill="#fff5d3"><title>2026-12-28 · 15 次贡献</title></circle>
+  <circle cx="926.4" cy="134" r="5.30" fill="#fff5d3"><title>2026-12-29 · 22 次贡献</title></circle>
 </g>
   <g transform="translate(241.7 134) scale(0.64)"><use xlink:href="#wish" class="breath" style="animation-delay:-4.4s"/></g>
   <g transform="translate(308.5 116) scale(0.64)"><use xlink:href="#wish" class="breath" style="animation-delay:-1.5s"/></g>
@@ -1425,6 +1427,7 @@
   <g transform="translate(859.6 116) scale(0.80)"><use xlink:href="#wish" class="breath" style="animation-delay:-2.2s"/></g>
   <g transform="translate(909.7 206) scale(1.18)"><use xlink:href="#wish" class="breath" style="animation-delay:-4.8s"/></g>
   <g transform="translate(926.4 98) scale(1.02)"><use xlink:href="#wish" class="breath" style="animation-delay:-4.9s"/></g>
-  <g transform="translate(926.4 116) scale(0.96)"><use xlink:href="#wish" class="breath" style="animation-delay:-5.0s"/></g>
+  <g transform="translate(926.4 116) scale(1.18)"><use xlink:href="#wish" class="breath" style="animation-delay:-5.0s"/></g>
+  <g transform="translate(926.4 134) scale(1.18)"><use xlink:href="#wish" class="breath" style="animation-delay:-5.1s"/></g>
 <!-- CALENDAR_END -->
 </svg>
