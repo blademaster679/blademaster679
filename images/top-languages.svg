@@ -18,11 +18,11 @@
   <circle cx="598" cy="23" r="1.6"/><circle cx="841" cy="41" r="2"/><circle cx="677" cy="25" r="1.2"/>
   <rect x="36" y="68" width="828" height="12" rx="6" fill="#304565"/>
   <g clip-path="url(#track)">
-    <rect x="36.00" y="68" width="279.71" height="12" fill="#7cead6"/>
-    <rect x="315.71" y="68" width="177.79" height="12" fill="#aabfff"/>
-    <rect x="493.50" y="68" width="174.72" height="12" fill="#ffce9e"/>
-    <rect x="668.22" y="68" width="166.21" height="12" fill="#f5b7ce"/>
-    <rect x="834.43" y="68" width="21.36" height="12" fill="#8ecbf8"/>
+    <rect x="36.00" y="68" width="279.78" height="12" fill="#7cead6"/>
+    <rect x="315.78" y="68" width="177.76" height="12" fill="#aabfff"/>
+    <rect x="493.54" y="68" width="174.71" height="12" fill="#ffce9e"/>
+    <rect x="668.25" y="68" width="166.19" height="12" fill="#f5b7ce"/>
+    <rect x="834.44" y="68" width="21.36" height="12" fill="#8ecbf8"/>
     <rect x="855.80" y="68" width="5.13" height="12" fill="#c5b4f4"/>
   </g>
   <g transform="translate(42 121)">
