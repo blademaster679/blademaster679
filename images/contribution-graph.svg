@@ -26,6 +26,7 @@
   <text x="658" y="72" class="muted" font-size="14">Oct</text>
   <text x="733" y="72" class="muted" font-size="14">Nov</text>
   <text x="793" y="72" class="muted" font-size="14">Dec</text>
+  <text x="853" y="72" class="muted" font-size="14">Jan</text>
   <text x="35" y="107" class="muted" font-size="13">Mon</text>
   <text x="35" y="137" class="muted" font-size="13">Wed</text>
   <text x="35" y="167" class="muted" font-size="13">Fri</text>
@@ -398,6 +399,7 @@
   <rect x="853" y="112" width="11" height="11" rx="2" fill="#ceffe0"><title>39 contributions on 2026-12-29</title></rect>
   <rect x="853" y="127" width="11" height="11" rx="2" fill="#ceffe0"><title>38 contributions on 2026-12-30</title></rect>
   <rect x="853" y="142" width="11" height="11" rx="2" fill="#69d5bd"><title>10 contributions on 2026-12-31</title></rect>
+  <rect x="853" y="157" width="11" height="11" rx="2" fill="#243959"><title>0 contributions on 2027-01-01</title></rect>
   <text x="702" y="210" class="muted" font-size="14">Less</text>
   <rect x="743" y="200" width="11" height="11" rx="2" fill="#243959"/>
   <rect x="758" y="200" width="11" height="11" rx="2" fill="#2e6477"/>

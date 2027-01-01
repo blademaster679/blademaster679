@@ -955,7 +955,7 @@
 <!-- CALENDAR_START -->
 <g fill="#eff6ff">
   <text class="total" x="54" y="43" font-size="29" font-weight="600">456 contributions<tspan class="wide"> this past year</tspan></text>
-  <text class="city" x="930" y="42" text-anchor="end" font-size="21" fill="#ccdaf6">Guangzhou<tspan class="wide"> · 2026.12.31</tspan></text>
+  <text class="city" x="930" y="42" text-anchor="end" font-size="21" fill="#ccdaf6">Guangzhou<tspan class="wide"> · 2027.01.01</tspan></text>
 </g>
 <g class="months" fill="#c8d8ef" font-size="17" text-anchor="middle">
   <text x="58" y="76">Jan</text>
@@ -970,6 +970,7 @@
   <text x="709.3" y="76">Oct</text>
   <text x="792.8" y="76" class="wide">Nov</text>
   <text x="859.6" y="76" class="wide">Dec</text>
+  <text x="926.4" y="76">Jan</text>
 </g>
   <circle cx="58" cy="98" r="11.1" fill="url(#aura)" opacity="0.47"/>
   <circle cx="124.8" cy="116" r="11.6" fill="url(#aura)" opacity="0.61"/>
@@ -1412,6 +1413,7 @@
   <circle cx="926.4" cy="134" r="5.30" fill="#fff5d3"><title>2026-12-29 · 39 次贡献</title></circle>
   <circle cx="926.4" cy="152" r="5.30" fill="#fff5d3"><title>2026-12-30 · 38 次贡献</title></circle>
   <circle cx="926.4" cy="170" r="4.84" fill="#fff5d3"><title>2026-12-31 · 10 次贡献</title></circle>
+  <circle cx="926.4" cy="188" r="1.25" fill="#a7c4e4" opacity=".37"><title>2027-01-01 · 0 次贡献</title></circle>
 </g>
   <g transform="translate(241.7 134) scale(0.64)"><use xlink:href="#wish" class="breath" style="animation-delay:-4.4s"/></g>
   <g transform="translate(308.5 116) scale(0.64)"><use xlink:href="#wish" class="breath" style="animation-delay:-1.5s"/></g>
